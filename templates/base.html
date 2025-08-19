@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Auction Site</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}" class="brand">🔐 Private Auction</a>
+    <div class="nav-links">
+      {% if session.get('user_id') %}
+        <span class="hello">Hi, {{ session['username'] }} ({{ session['role'] }})</span>
+        
+        {% if session['role']=='seller' %}
+          <a href="{{ url_for('dashboard_seller') }}">Seller</a>
+        {% elif session['role']=='bidder' %}
+          <a href="{{ url_for('dashboard_bidder') }}">Bidder</a>
+        {% elif session['role']=='admin' %}
+          <a href="{{ url_for('dashboard_admin') }}">Admin</a>
+        {% endif %}
+        
+        <a href="{{ url_for('messages', username=session['username']) }}">Messages</a>
+        <a class="btn-outline" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a class="btn-primary" href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for m in messages %}
+          <div class="flash">{{ m }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>© {{ 2025 }} Private Auction — built with Flask + SQLite</span>
+  </footer>
+</body>
+</html>

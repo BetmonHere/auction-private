@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h1>Welcome to the Private Auction</h1>
+  <p class="muted">Register as a <b>seller</b> to create auctions, or as a <b>bidder</b> to bid in real time.</p>
+
+  <h3>Latest Auctions</h3>
+  <div class="auction-grid">
+    {% for a in auctions %}
+      <div class="auction-card">
+        {% if a['image'] %}
+          <img class="auction-img" src="{{ url_for('static', filename='uploads/' ~ a['image']) }}" alt="">
+        {% else %}
+          <img class="auction-img" src="{{ url_for('static', filename='uploads/default.png') }}" alt="">
+        {% endif %}
+        <div class="auction-info">
+          <h3>{{ a['title'] }}</h3>
+          <p>{{ a['description'] }}</p>
+          <p><b>Min:</b> ${{ "%.2f"|format(a['min_price']|float) }}</p>
+          <p><b>Ends:</b> {{ a['end_time'] }}</p>
+          {% if session.get('role') == 'bidder' %}
+            <a href="{{ url_for('auction_detail', auction_id=a['id']) }}" class="btn-primary">View & Bid</a>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <p class="muted">No auctions yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

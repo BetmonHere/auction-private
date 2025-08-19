@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>💬 Conversation with {{ receiver }}</h2>
+
+  <div class="chat-box">
+    {% for sender, content, time in msgs %}
+      <div class="chat-message {% if sender == session['username'] %}sent{% else %}received{% endif %}">
+        <p>{{ content }}</p>
+        <small>{{ time }}</small>
+      </div>
+    {% else %}
+      <p style="color:#888;">No messages yet. Start the conversation 👋</p>
+    {% endfor %}
+  </div>
+
+  <form method="POST" class="chat-form">
+    <input type="text" name="content" placeholder="Type your message..." required>
+    <button type="submit" class="btn-primary">Send</button>
+  </form>
+</div>
+
+<style>
+.chat-box {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #f9f9f9;
+  margin-bottom: 15px;
+}
+
+.chat-message {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.chat-message.sent {
+  background: #007bff;
+  color: white;
+  margin-left: auto;
+  text-align: right;
+}
+
+.chat-message.received {
+  background: #e5e5ea;
+  color: black;
+  margin-right: auto;
+  text-align: left;
+}
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid #ccc;
+}
+</style>
+{% endblock %}

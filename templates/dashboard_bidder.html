@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>🛍️ Available Auctions</h2>
+  {% for auction in auctions %}
+    <div class="auction-card">
+      <h3>{{ auction[2] }}</h3>
+      <p>{{ auction[3] }}</p>
+      <p><b>Min Price:</b> ${{ auction[4] }}</p>
+      <p><b>Seller:</b> {{ auction[8] }} ({{ auction[9] }})</p>
+
+      {% if auction[5] %}
+        <img src="{{ url_for('static', filename='uploads/' ~ auction[5]) }}" alt="Auction Image" width="200">
+      {% endif %}
+
+      <p>
+        <a href="{{ url_for('auction_detail', auction_id=auction[0]) }}">
+          <button class="btn-primary">💰 View & Bid</button>
+        </a>
+        <a href="{{ url_for('messages', username=auction[8]) }}">
+          <button class="btn-secondary">💬 Message Seller</button>
+        </a>
+      </p>
+    </div>
+  {% else %}
+    <p style="color:#888;">No auctions available right now.</p>
+  {% endfor %}
+</div>
+{% endblock %}

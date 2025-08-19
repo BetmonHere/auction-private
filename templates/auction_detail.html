@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>{{ auction[2] }}</h2> <!-- auction title -->
+
+  <div class="auction-detail">
+    <div class="auction-image">
+      <img src="{{ url_for('static', filename='uploads/' ~ auction[5]) }}" 
+           alt="Auction Image" onerror="this.src='{{ url_for('static', filename='uploads/no_image.png') }}'">
+    </div>
+
+    <div class="auction-info">
+      <p><strong>Seller:</strong> {{ auction[8] }}</p>
+      <p><strong>Description:</strong> {{ auction[3] }}</p>
+      <p><strong>Minimum Price:</strong> ${{ auction[4] }}</p>
+      <p><strong>Start Time:</strong> {{ auction[6] }}</p>
+      <p><strong>End Time:</strong> {{ auction[7] }}</p>
+      <p class="highest-bid">💰 Current Highest Bid: <strong>${{ highest }}</strong></p>
+    </div>
+  </div>
+
+  {% if session['role'] == 'bidder' %}
+  <form method="POST" class="bid-form">
+    <input type="number" step="0.01" name="amount" placeholder="Enter your bid" required>
+    <button type="submit" class="btn-primary">Place Bid</button>
+  </form>
+  {% endif %}
+</div>
+
+<style>
+.auction-detail {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.auction-image img {
+  max-width: 300px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.auction-info {
+  flex: 1;
+}
+
+.highest-bid {
+  font-size: 1.2em;
+  margin-top: 10px;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.bid-form {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.bid-form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+</style>
+{% endblock %}
